@@ -25,9 +25,17 @@ directory import — there is no module path or import statement to keep in step
 - Pure JS (unit-tested): `NightSkySim` (the wallpaper's simulation and mode
   policy), `FuzzyMatch` (fuzzy scoring and best-index used by type-to-select),
   `CalendarAgenda` (the calendar's `{date}`/`{start}`/`{end}` substitution,
-  output cleanup and event-dot map).
+  output cleanup and event-dot map), `PreviewLayout` (the workspace preview's
+  column grouping, geometry, mode policy and wheel stepping).
 - Bar and blocks: `Bar` (`showWorkspaces` hides the Hyprland workspace strip),
-  `Workspaces`, `WorkspacePreview`, `Media`, `NetworkBlock`/`NetworkPopout`,
+  `Workspaces`, `WorkspacePreview` (live window thumbnails at their Hyprland
+  geometry; windows the scrolling layout has moved off the monitor stay
+  reachable, with the on-screen region outlined — `QSHELL_PREVIEW_MODE` is
+  `fit` to shrink everything into the card, `scroll` to show
+  `QSHELL_PREVIEW_FIT_MAX` columns (default 5) at a fixed scale and slide one
+  column per wheel notch, or `auto` (default), which fits up to that many
+  columns and slides beyond; with nothing off the monitor both show it as is),
+  `Media`, `NetworkBlock`/`NetworkPopout`,
   `BluetoothBlock`/`BluetoothPopout`, `BrightnessBlock`/`BrightnessPopout`,
   `Volume`/`VolumePopout`, `Battery`, `Power`, `Tray`/`TrayItem`/`TrayMenu`/
   `TrayOverflow`, `Calendar` and `MonthGrid` (the calendar's weekday header and
