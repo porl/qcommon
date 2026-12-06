@@ -46,6 +46,25 @@ function windowRect(ipc) {
     return { x: ipc.at[0], y: ipc.at[1], width: ipc.size[0], height: ipc.size[1] };
 }
 
+// Hyprland also lists windows that are not on screen: the terminal a window
+// swallowed, and the inactive tabs of a group. It flags those `hidden`, and
+// their last capture is stale, so the preview leaves them out. Windows on an
+// unfocused workspace report `visible: false` without being hidden, so that
+// alone is not a reason to hide a window.
+function previewable(toplevel) {
+    var ipc = toplevel ? toplevel.lastIpcObject : null;
+    return !ipc || ipc.hidden !== true;
+}
+
+function shownToplevels(toplevels) {
+    var out = [];
+    for (var i = 0; i < toplevels.length; i++) {
+        if (previewable(toplevels[i]))
+            out.push(toplevels[i]);
+    }
+    return out;
+}
+
 // Union of the non-null rects; null when there are none.
 function boundingBox(rects) {
     var box = null;

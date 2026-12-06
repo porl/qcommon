@@ -74,6 +74,19 @@ TestCase {
         compare(PreviewLayout.resolveMode("scroll", "", 0), "scroll");
     }
 
+    function test_preview_skips_hidden_windows() {
+        var toplevels = [
+            { address: "swallowed", lastIpcObject: { hidden: true } },
+            { address: "active", lastIpcObject: { hidden: false } },
+            { address: "other-workspace", lastIpcObject: { hidden: false, visible: false } },
+            { address: "not-refreshed", lastIpcObject: {} },
+            { address: "missing-ipc" },
+        ];
+        var shown = PreviewLayout.shownToplevels(toplevels);
+        compare(shown.map(t => t.address).join(","), "active,other-workspace,not-refreshed,missing-ipc");
+        compare(PreviewLayout.shownToplevels([]).length, 0);
+    }
+
     function test_rects() {
         compareRect(PreviewLayout.monitorRect(scaled), 2560, 200, 1920, 1080, "monitor");
         compare(PreviewLayout.monitorRect(null), null);

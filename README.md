@@ -29,11 +29,12 @@ directory import — there is no module path or import statement to keep in step
   column grouping, geometry, mode policy and wheel stepping).
 - Bar and blocks: `Bar` (`showWorkspaces` hides the Hyprland workspace strip),
   `Workspaces`, `WorkspacePreview` (live window thumbnails at their Hyprland
-  geometry; windows the scrolling layout has moved off the monitor stay
-  reachable, with the on-screen region outlined — `QSHELL_PREVIEW_MODE` is
-  `fit` to shrink everything into the card, `scroll` to show
-  `QSHELL_PREVIEW_FIT_MAX` columns (default 5) at a fixed scale and slide one
-  column per wheel notch, or `auto` (default), which fits up to that many
+  geometry; Hyprland-hidden windows such as a swallowed parent or an inactive
+  group tab are left out, while windows the scrolling layout has moved off the
+  monitor stay reachable, with the on-screen region outlined —
+  `QSHELL_PREVIEW_MODE` is `fit` to shrink everything into the card, `scroll`
+  to show `QSHELL_PREVIEW_FIT_MAX` columns (default 5) at a fixed scale and
+  slide one column per wheel notch, or `auto` (default), which fits up to that many
   columns and slides beyond; with nothing off the monitor both show it as is),
   `Media`, `NetworkBlock`/`NetworkPopout`,
   `BluetoothBlock`/`BluetoothPopout`, `BrightnessBlock`/`BrightnessPopout`,

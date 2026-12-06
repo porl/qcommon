@@ -1,7 +1,9 @@
 // Hover preview of a workspace: a floating card under the workspace indicator
 // showing every window on that workspace as a live capture at its Hyprland
-// geometry (so overlapping/hidden windows are visible). Clicking a window
-// focuses it, switching workspace if needed.
+// geometry, so windows that overlap on screen are both visible. Hyprland-hidden
+// windows (a swallowed parent, an inactive group tab) are left out: they are
+// not on screen and their capture is stale. Clicking a window focuses it,
+// switching workspace if needed.
 //
 // Windows the scrolling layout has moved off the monitor are kept reachable:
 // "fit" shrinks the monitor plus those windows into the card, "scroll" shows
@@ -32,7 +34,7 @@ PanelWindow {
     readonly property int padding: 8
     readonly property int canvasWidth: 480
     readonly property var monitor: workspace ? workspace.monitor : null
-    readonly property var toplevels: workspace ? workspace.toplevels.values : []
+    readonly property var toplevels: PreviewLayout.shownToplevels(workspace ? workspace.toplevels.values : [])
     readonly property var layout: {
         const m = monitor ? {
             x: monitor.x,
